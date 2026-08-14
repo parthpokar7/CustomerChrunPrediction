@@ -1,40 +1,7 @@
-# https://chatgpt.com/c/6a7d95fa-34d4-83e9-aad2-66223a7a5cba
 #1
-import pandas as pd
-
-# Load dataset
-df = pd.read_csv("../data/customer_churn_dataset.csv")
-
-# Basic information
-print("Dataset Shape:")
-print(df.shape)
-
-print("\nFirst 5 Rows:")
-print(df.head())
-
-print("\nColumn Names:")
-print(df.columns.tolist())
-
-print("\nData Types:")
-print(df.dtypes)
-
-print("\nMissing Values:")
-print(df.isnull().sum())
-
-print("\nDuplicate Rows:")
-print(df.duplicated().sum())
-
-print("\nStatistical Summary:")
-print(df.describe())
-
-print("\nChurn Distribution:")
-print(df["Churn"].value_counts())
-
-print("\nChurn Percentage:")
-print(df["Churn"].value_counts(normalize=True) * 100)
-
-
 '''
+file run sequence:
+
 01 data_exploration
 02 eda
 03 correlation
@@ -45,5 +12,24 @@ print(df["Churn"].value_counts(normalize=True) * 100)
 08 evaluate_model
 09 feature_importance
 10 predict
-11 
 '''
+
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv("../data/customer_churn_dataset.csv")
+
+# Basic information
+print("Dataset Shape: ", df.shape)
+print("First 5 Rows: ", df.head())
+print("Column Names: ", df.columns.tolist())
+print("Data Types: ", df.dtypes)
+print("Missing Values: ", df.isnull().sum())
+
+print("Duplicate Rows: ", df.duplicated().sum())
+
+print("Statistical Summary: ", df.describe())
+
+print("Churn Distribution: ", df["Churn"].value_counts())
+
+print("Churn Percentage: ", df["Churn"].value_counts(normalize=True) * 100)

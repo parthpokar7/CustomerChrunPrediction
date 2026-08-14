@@ -1,16 +1,10 @@
-
 from pathlib import Path
-
 import pandas as pd
-
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
-# ============================================================
 # PROJECT PATH
-# ============================================================
-
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 DATA_PATH = (
@@ -20,57 +14,36 @@ DATA_PATH = (
 )
 
 
-# ============================================================
 # CONSTANTS
-# ============================================================
-
 TARGET_COLUMN = "Churn"
 ID_COLUMN = "CustomerID"
 
 
-# ============================================================
 # LOAD DATA
-# ============================================================
-
 def load_data():
-    """
-    Load the customer churn dataset.
-    """
 
+    #Load the customer churn dataset.
     if not DATA_PATH.exists():
-        raise FileNotFoundError(
-            f"Dataset not found at: {DATA_PATH}"
-        )
+        raise FileNotFoundError(f"Dataset not found at: {DATA_PATH}")
 
-    df = pd.read_csv(
-        DATA_PATH
-    )
+    df = pd.read_csv(DATA_PATH)
 
     return df
 
 
-# ============================================================
 # PREPARE FEATURES AND TARGET
-# ============================================================
-
 def prepare_features(df):
-    """
-    Remove unnecessary columns and separate
-    features (X) from target (y).
-    """
 
+    # Remove unnecessary columns and separate
+    # features (X) from target (y).
     df = df.copy()
 
     # Remove CustomerID because it is only an identifier
     if ID_COLUMN in df.columns:
-        df = df.drop(
-            columns=[ID_COLUMN]
-        )
+        df = df.drop(columns=[ID_COLUMN])
 
     # Separate features
-    X = df.drop(
-        columns=[TARGET_COLUMN]
-    )
+    X = df.drop(columns=[TARGET_COLUMN])
 
     # Target
     y = df[TARGET_COLUMN]
@@ -78,10 +51,7 @@ def prepare_features(df):
     return X, y
 
 
-# ============================================================
 # CREATE PREPROCESSOR
-# ============================================================
-
 def create_preprocessor(X):
     """
     Create preprocessing pipeline.
@@ -102,27 +72,10 @@ def create_preprocessor(X):
         ]
     ).columns.tolist()
 
-    numerical_features = X.select_dtypes(
-        include=[
-            "number"
-        ]
-    ).columns.tolist()
+    numerical_features = X.select_dtypes(include=["number"]).columns.tolist()
 
-    print(
-        "\nCategorical Features:"
-    )
-
-    print(
-        categorical_features
-    )
-
-    print(
-        "\nNumerical Features:"
-    )
-
-    print(
-        numerical_features
-    )
+    print("\nCategorical Features: ", categorical_features)
+    print("\nNumerical Features:", numerical_features)
 
     preprocessor = ColumnTransformer(
         transformers=[

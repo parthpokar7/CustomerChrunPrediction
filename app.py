@@ -6,10 +6,7 @@ import joblib
 MODEL_PATH = "models/churn_model.pkl"
 
 
-# ---------------------------------
 # Page Configuration
-# ---------------------------------
-
 st.set_page_config(
     page_title="Customer Churn Prediction",
     page_icon="📊",
@@ -17,49 +14,29 @@ st.set_page_config(
 )
 
 
-# ---------------------------------
 # Load Model
-# ---------------------------------
-
 @st.cache_resource
 def load_model():
-
-    return joblib.load(
-        MODEL_PATH
-    )
+    return joblib.load(MODEL_PATH)
 
 
 model = load_model()
 
 
-# ---------------------------------
 # Title
-# ---------------------------------
-
-st.title(
-    "📊 Customer Churn Prediction"
-)
-
+st.title("Customer Churn Prediction")
 st.write(
     "Enter customer information to predict "
     "the probability of churn."
 )
 
 
-# ---------------------------------
 # Customer Inputs
-# ---------------------------------
-
-st.header(
-    "Customer Information"
-)
-
-
+st.header("Customer Information")
 col1, col2 = st.columns(2)
 
 
 with col1:
-
     age = st.number_input(
         "Age",
         min_value=18,
@@ -95,7 +72,6 @@ with col1:
 
 
 with col2:
-
     payment_delay = st.number_input(
         "Payment Delay",
         min_value=0,
@@ -133,10 +109,7 @@ with col2:
     )
 
 
-# ---------------------------------
 # Create Customer DataFrame
-# ---------------------------------
-
 customer = pd.DataFrame([
     {
         "Age": age,
@@ -153,69 +126,35 @@ customer = pd.DataFrame([
 ])
 
 
-# ---------------------------------
 # Prediction
-# ---------------------------------
+if st.button("Predict Churn",type="primary"):
+    prediction = model.predict(customer)[0]
 
-if st.button(
-    "Predict Churn",
-    type="primary"
-):
+    probability = model.predict_proba(customer)[0][1]
 
-    prediction = model.predict(
-        customer
-    )[0]
+    st.subheader("Prediction Result")
 
-    probability = model.predict_proba(
-        customer
-    )[0][1]
-
-    st.subheader(
-        "Prediction Result"
-    )
-
-    # -----------------------------
     # Prediction
-    # -----------------------------
-
     if prediction == 1:
-
-        st.error(
-            "⚠️ Customer is likely to churn."
-        )
+        st.error("⚠️ Customer is likely to churn.")
 
     else:
+        st.success("✅ Customer is likely to stay.")
 
-        st.success(
-            "✅ Customer is likely to stay."
-        )
-
-    # -----------------------------
     # Probability
-    # -----------------------------
-
     st.metric(
         "Churn Probability",
         f"{probability * 100:.2f}%"
     )
 
-    # -----------------------------
     # Risk Level
-    # -----------------------------
-
     if probability >= 0.75:
-
         risk = "High"
 
     elif probability >= 0.50:
-
         risk = "Medium"
 
     else:
-
         risk = "Low"
 
-    st.metric(
-        "Risk Level",
-        risk
-    )
+    st.metric("Risk Level",risk)

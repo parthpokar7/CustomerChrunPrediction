@@ -1,62 +1,33 @@
 #7
 import pandas as pd
 import joblib
-
 from sklearn.model_selection import train_test_split
-
 from sklearn.compose import ColumnTransformer
-
 from sklearn.preprocessing import OneHotEncoder
-
 from sklearn.pipeline import Pipeline
-
 from sklearn.ensemble import RandomForestClassifier
 
 
-# ---------------------------------
 # Load data
-# ---------------------------------
-
 df = pd.read_csv("../data/customer_churn_dataset.csv")
 
 
-# ---------------------------------
 # Remove ID
-# ---------------------------------
-
-df = df.drop(
-    columns=["CustomerID"]
-)
+df = df.drop(columns=["CustomerID"])
 
 
-# ---------------------------------
 # Features and target
-# ---------------------------------
-
-X = df.drop(
-    columns=["Churn"]
-)
-
+X = df.drop(columns=["Churn"])
 y = df["Churn"]
 
 
-# ---------------------------------
 # Column types
-# ---------------------------------
-
-categorical_features = X.select_dtypes(
-    include=["object"]
-).columns.tolist()
-
-numerical_features = X.select_dtypes(
-    include=["int64", "float64"]
-).columns.tolist()
+categorical_features = X.select_dtypes(include=["object"]).columns.tolist()
+numerical_features = X.select_dtypes(include=["int64", "float64"]).columns.tolist()
 
 
-# ---------------------------------
+
 # Preprocessor
-# ---------------------------------
-
 preprocessor = ColumnTransformer(
     transformers=[
         (
@@ -75,10 +46,7 @@ preprocessor = ColumnTransformer(
 )
 
 
-# ---------------------------------
 # Model
-# ---------------------------------
-
 model = Pipeline(
     steps=[
         (
@@ -99,10 +67,7 @@ model = Pipeline(
 )
 
 
-# ---------------------------------
 # Train/test split
-# ---------------------------------
-
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -112,28 +77,12 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 
-# ---------------------------------
 # Train
-# ---------------------------------
-
-model.fit(
-    X_train,
-    y_train
-)
+model.fit(X_train,y_train)
 
 
-# ---------------------------------
 # Save model
-# ---------------------------------
-
-joblib.dump(
-    model,
-    "../models/churn_model.pkl"
-)
-
+joblib.dump(model,"../models/churn_model.pkl")
 
 print("Model successfully saved!")
-
-print(
-    "Location: models/churn_model.pkl"
-)
+# print("Location: models/churn_model.pkl")

@@ -1,12 +1,10 @@
 #4
 import pandas as pd
-
 from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
-
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -32,13 +30,9 @@ y = df["Churn"]
 
 
 # Identify columns
-categorical_features = X.select_dtypes(
-    include=["object"]
-).columns.tolist()
+categorical_features = X.select_dtypes(include=["object"]).columns.tolist()
 
-numerical_features = X.select_dtypes(
-    include=["int64", "float64"]
-).columns.tolist()
+numerical_features = X.select_dtypes(include=["int64", "float64"]).columns.tolist()
 
 
 # Preprocessor
@@ -88,35 +82,18 @@ model.fit(X_train, y_train)
 
 # Predictions
 y_pred = model.predict(X_test)
-
 y_probability = model.predict_proba(X_test)[:, 1]
 
 
 # Metrics
 accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test,y_pred,zero_division=0)
 
-precision = precision_score(
-    y_test,
-    y_pred,
-    zero_division=0
-)
+recall = recall_score(y_test,y_pred,zero_division=0)
 
-recall = recall_score(
-    y_test,
-    y_pred,
-    zero_division=0
-)
+f1 = f1_score(y_test,y_pred,zero_division=0)
 
-f1 = f1_score(
-    y_test,
-    y_pred,
-    zero_division=0
-)
-
-roc_auc = roc_auc_score(
-    y_test,
-    y_probability
-)
+roc_auc = roc_auc_score(y_test,y_probability)
 
 
 print("Model Performance")
@@ -129,20 +106,5 @@ print(f"F1 Score  : {f1:.4f}")
 print(f"ROC-AUC   : {roc_auc:.4f}")
 
 
-print("\nClassification Report:")
-print(
-    classification_report(
-        y_test,
-        y_pred,
-        zero_division=0
-    )
-)
-
-
-print("\nConfusion Matrix:")
-print(
-    confusion_matrix(
-        y_test,
-        y_pred
-    )
-)
+print("\nClassification Report: ", classification_report(y_test,y_pred,zero_division=0))
+print("\nConfusion Matrix: ", confusion_matrix(y_test,y_pred))
