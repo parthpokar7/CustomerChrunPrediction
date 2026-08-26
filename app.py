@@ -9,7 +9,7 @@ MODEL_PATH = "models/churn_model.pkl"
 # Page Configuration
 st.set_page_config(
     page_title="Customer Churn Prediction",
-    page_icon="📊",
+    page_icon="logo.png",
     layout="wide"
 )
 
@@ -29,6 +29,8 @@ st.write(
     "Enter customer information to predict "
     "the probability of churn."
 )
+
+st.logo("logo.png", size="large")
 
 
 # Customer Inputs
